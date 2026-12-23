@@ -9,7 +9,7 @@ on boot
 
     # FPS Info
     chown system graphics /sys/devices/virtual/graphics/fb0/measured_fps
-    chmod 0666 /sys/devices/virtual/graphics/fb0/measured_fps
+    chmod 0444 /sys/devices/virtual/graphics/fb0/measured_fps
 
     # KCAL
     chown system system /sys/devices/platform/kcal_ctrl.0/kcal_cont
@@ -33,9 +33,9 @@ on boot
 
     # Smart Charging
     chown system system /sys/class/power_supply/battery/charging_enabled
-    chmod 0666 /sys/class/power_supply/battery/charging_enabled
+    chmod 0664 /sys/class/power_supply/battery/charging_enabled
     chown system system /sys/class/power_supply/battery/input_suspend
-    chmod 0666 /sys/class/power_supply/battery/input_suspend
+    chmod 0664 /sys/class/power_supply/battery/input_suspend
 
     # Thermal Profile
     write /sys/class/thermal/thermal_message/sconfig 0
