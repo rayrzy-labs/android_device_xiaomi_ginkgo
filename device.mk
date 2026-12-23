@@ -6,10 +6,10 @@
 
 # Vendor blobs
 $(call inherit-product, vendor/xiaomi/ginkgo/ginkgo-vendor.mk)
-$(call inherit-product, vendor/miuicamera/common/common-vendor.mk)
+$(call inherit-product-if-exists, vendor/miuicamera/common/common-vendor.mk)
 
 # Keys
-$(call inherit-product, vendor/private/keys/keys.mk)
+$(call inherit-product-if-exists, vendor/private/keys/keys.mk)
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
