@@ -77,6 +77,7 @@ public class ClearSpeakerFragment extends PreferenceFragment implements
 
     @Override
     public void onStop() {
+        mHandler.removeCallbacksAndMessages(null);
         stopPlaying();
         super.onStop();
     }
@@ -100,6 +101,7 @@ public class ClearSpeakerFragment extends PreferenceFragment implements
             mMediaPlayer.start();
         } catch (IOException ioe) {
             Log.e(TAG, "Failed to play speaker clean sound!", ioe);
+            stopPlaying();
             return false;
         }
         return true;
@@ -107,9 +109,8 @@ public class ClearSpeakerFragment extends PreferenceFragment implements
 
     public void stopPlaying() {
         if (mMediaPlayer != null) {
-            mMediaPlayer.stop();
-            mMediaPlayer.reset();
             mMediaPlayer.release();
+            mMediaPlayer = null;
         }
         mAudioManager.setParameters("status_earpiece_clean=off");
         mClearSpeakerPref.setEnabled(true);
