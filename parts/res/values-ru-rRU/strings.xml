@@ -129,16 +129,5 @@
     <string name="default_value">Значение по умолчанию</string>
     <string name="edit_hint">Значение между %1$d и %2$d</string>
     
-    <!-- Selinux Switch -->
-    <string name="selinux_explanation_summary">SELinux — это набор модификаций ядра и инструментов user-space. Используйте на свой страх и риск.\n(Примечание: Если параметры ниже неактивны, ваше устройство не имеет root-доступа, и вам нужно прошить Magisk.)</string>
-    <string name="selinux_category">SELinux</string>
-    <string name="selinux_mode_title">SELinux режим</string>
-    <string name="selinux_permissive_summary">Разрешающий</string>
-    <string name="selinux_enforcing_summary">Принудительный</string>
-    <string name="selinux_persistence_title">Сохранить при перезагрузке</string>
-    <string name="selinux_persistence_summary">Восстанавливать выбранный sepolicy режим при загрузке</string>
-    <string name="selinux_permissive_toast_title">SELinux установлен в permissive!</string>
-    <string name="selinux_enforcing_toast_title">SELinux установлен в enforcing!</string>
-    <string name="cannot_get_su">Действие не выполнено из-за отсутствия root-доступа</string>
 
 </resources>

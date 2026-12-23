@@ -129,16 +129,5 @@
     <string name="default_value">Значення за замовчуванням</string>
     <string name="edit_hint">Значення між %1$d і %2$d</string>
     
-    <!-- Selinux Switch -->
-    <string name="selinux_explanation_summary">SELinux — це набір модифікацій ядра та інструментів користувача. Використовуйте на свій страх і ризик.\n(Якщо наступні параметри неактивні, ваш телефон не має root-доступу, і вам потрібно прошити Magisk, щоб використовувати цю функцію.)</string>
-    <string name="selinux_category">SELinux</string>
-    <string name="selinux_mode_title">Режим SELinux</string>
-    <string name="selinux_permissive_summary">Permissive</string>
-    <string name="selinux_enforcing_summary">Enforcing</string>
-    <string name="selinux_persistence_title">Зберігати після перезавантаження</string>
-    <string name="selinux_persistence_summary">Відновлювати зазначений режим sepolicy при кожному завантаженні</string>
-    <string name="selinux_permissive_toast_title">SELinux встановлено в режим permissive!</string>
-    <string name="selinux_enforcing_toast_title">SELinux встановлено в режим enforcing!</string>
-    <string name="cannot_get_su">Дія не виконана через відсутність доступу superuser</string>
 
 </resources>

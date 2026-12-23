@@ -129,16 +129,5 @@
     <string name="default_value">Domyślna wartość</string>
     <string name="edit_hint">Wartość między %1$d a %2$d</string>
     
-    <!-- Selinux Switch -->
-    <string name="selinux_explanation_summary">SELinux to zestaw modyfikacji jądra i narzędzi użytkownika. Używasz na własne ryzyko.\n(Jeśli opcje są wyszarzone, telefon nie jest zrootowany i wymaga Magisk do tej funkcji.)</string>
-    <string name="selinux_category">SELinux</string>
-    <string name="selinux_mode_title">Tryb SELinux</string>
-    <string name="selinux_permissive_summary">Permissive</string>
-    <string name="selinux_enforcing_summary">Enforcing</string>
-    <string name="selinux_persistence_title">Przywróć po restarcie</string>
-    <string name="selinux_persistence_summary">Przywraca wybraną politykę SELinux przy każdym uruchomieniu</string>
-    <string name="selinux_permissive_toast_title">SELinux ustawiony na permissive!</string>
-    <string name="selinux_enforcing_toast_title">SELinux ustawiony na enforcing!</string>
-    <string name="cannot_get_su">Niepowodzenie z powodu braku dostępu do superużytkownika</string>
 
 </resources>
