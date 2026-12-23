@@ -182,7 +182,7 @@ TARGET_BOARD_PLATFORM := trinket
 TRINKET := trinket
 
 # Power
-TARGET_POWERHAL_MODE_EXT := $(DEVICE_PATH)/power/power-mode.cpp
+BOARD_POWER_CUSTOM_BOARD_LIB := libpower_ginkgo
 TARGET_USES_INTERACTION_BOOST := true
 
 # Properties

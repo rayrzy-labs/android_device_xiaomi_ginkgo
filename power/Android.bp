@@ -1,0 +1,6 @@
+cc_library_static {
+    name: "libpower_ginkgo",
+    vendor: true,
+    srcs: ["power-mode.c"],
+    header_libs: ["libhardware_headers"],
+}
