@@ -54,7 +54,6 @@ fi
 #
 # If USB persist config not set, set default configuration
 
-fota_oem =`getprop ro.fota.oem`
 debuggable=`getprop ro.debuggable`
 
 if [ "$(getprop persist.vendor.usb.config)" == "" -a \
@@ -116,9 +115,7 @@ if [ "$(getprop persist.vendor.usb.config)" == "" -a \
 		          setprop persist.vendor.usb.config diag,serial_cdev,rmnet,dpl,adb
 		      ;;
 	              "msmnile" | "sm6150" | "trinket" | "lito" | "atoll" | "bengal")
-			"Xiaomi")
 			case "$debuggable" in
-				case "$debuggable" in
 				"1")
 					setprop persist.vendor.usb.config adb
 				;;
