@@ -16,6 +16,10 @@
 
 package org.lineageos.settings.device;
 
+import android.content.ContentResolver;
+import android.content.Context;
+import android.provider.Settings;
+
 final class DiracUtils {
 
     private final DiracSound mDiracSound;
@@ -24,7 +28,20 @@ final class DiracUtils {
         mDiracSound = new DiracSound(0, 0);
     }
 
-    void onBootCompleted() {
+    void onBootCompleted(Context context) {
+        ContentResolver resolver = context.getContentResolver();
+        if (Settings.Secure.getInt(resolver, "dirac_enabled", 0) != 1) {
+            return;
+        }
+        setEnabled(true);
+        String headset = Settings.Secure.getString(resolver, "dirac_headset_pref");
+        if (headset != null) {
+            setHeadsetType(Integer.parseInt(headset));
+        }
+        String preset = Settings.Secure.getString(resolver, "dirac_preset_pref");
+        if (preset != null) {
+            setLevel(preset);
+        }
     }
 
     void setEnabled(boolean enable) {

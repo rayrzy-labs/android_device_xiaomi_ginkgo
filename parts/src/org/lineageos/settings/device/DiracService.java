@@ -11,6 +11,17 @@ public class DiracService extends Service {
 
     static DiracUtils sDiracUtils;
 
+    static synchronized DiracUtils getDiracUtils() {
+        if (sDiracUtils == null) {
+            try {
+                sDiracUtils = new DiracUtils();
+            } catch (RuntimeException e) {
+                Log.e("DiracService", "Dirac effect is not available", e);
+            }
+        }
+        return sDiracUtils;
+    }
+
     @Override
     public IBinder onBind(Intent arg0) {
         return null;
@@ -18,8 +29,10 @@ public class DiracService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        sDiracUtils = new DiracUtils();
-        sDiracUtils.onBootCompleted();
+        DiracUtils utils = getDiracUtils();
+        if (utils != null) {
+            utils.onBootCompleted(this);
+        }
         Log.d(TAG, "Service started");
         return START_STICKY;
     }
