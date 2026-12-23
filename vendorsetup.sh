@@ -1,6 +1,26 @@
-rm -rf hardware/qcom-caf/sm8150/audio
-rm -rf hardware/qcom-caf/sm8150/display
-rm -rf hardware/qcom-caf/sm8150/media
-git clone https://github.com/rayrzy-labs/android_hardware_qcom_audio -b 10-sm8150 hardware/qcom-caf/sm8150/audio --depth=1
-git clone https://github.com/rayrzy-labs/android_hardware_qcom_display -b 10-sm8150 hardware/qcom-caf/sm8150/display --depth=1
-git clone https://github.com/rayrzy-labs/android_hardware_qcom_media -b 10-sm8150 hardware/qcom-caf/sm8150/media --depth=1
+# Replace the sm8150 HALs only when a different checkout is present.
+ginkgo_fetch_hal() {
+    local name="$1"
+    local dir="hardware/qcom-caf/sm8150/$name"
+    local url="https://github.com/rayrzy-labs/android_hardware_qcom_$name"
+    local tmp="$dir.tmp"
+
+    if [ -e "$dir/.git" ] && git -C "$dir" config --get-regexp 'remote\..*\.url' | grep -qF "$url"; then
+        return 0
+    fi
+
+    rm -rf "$tmp"
+    if git clone --depth=1 -b 10-sm8150 "$url" "$tmp"; then
+        rm -rf "$dir"
+        mv "$tmp" "$dir"
+    else
+        echo "ginkgo: failed to clone $url, keeping $dir" >&2
+        rm -rf "$tmp"
+    fi
+}
+
+for hal in audio display media; do
+    ginkgo_fetch_hal "$hal"
+done
+unset hal
+unset -f ginkgo_fetch_hal
