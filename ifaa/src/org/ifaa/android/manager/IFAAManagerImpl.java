@@ -188,11 +188,11 @@ public class IFAAManagerImpl extends IFAAManagerV4 {
                     } catch (RemoteException e) {
                         Slog.e(TAG, "getIDList transact failed. ", e);
                     } catch (Throwable th) {
+                        Slog.e(TAG, "getIDList failed. ", th);
+                    } finally {
                         data.recycle();
                         reply.recycle();
                     }
-                    data.recycle();
-                    reply.recycle();
                 }
                 retry_count = retry_count2;
             }
@@ -295,7 +295,7 @@ public class IFAAManagerImpl extends IFAAManagerV4 {
         } catch (RemoteException e) {
             Slog.e(TAG, "transact failed. ", e);
         } catch (Throwable th) {
-            hidl_reply.release();
+            Slog.e(TAG, "processCmdV2 failed. ", th);
         }
 
         hidl_reply.release();
