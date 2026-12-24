@@ -57,11 +57,10 @@ on property:sys.boot_completed=1
     write /dev/stune/schedtune.prefer_idle 0
     write /dev/stune/schedtune.boost 0
 
+    # Enable suspend to RAM
+    write /sys/power/mem_sleep "deep"
+
 on property:vendor.post_boot.parsed=1
     # Report max frequency to unity tasks
     write /proc/sys/kernel/sched_lib_name "UnityMain,libunity.so"
     write /proc/sys/kernel/sched_lib_mask_force 255
-
-on property:sys.boot_completed=1
-    # Enable suspend to RAM
-    write /sys/power/mem_sleep "deep"
