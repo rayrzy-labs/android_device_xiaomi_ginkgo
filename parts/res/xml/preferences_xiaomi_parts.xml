@@ -69,12 +69,7 @@
             android:key="device_kcal"
             android:persistent="false"
             android:title="@string/device_kcal_title"
-            android:icon="@drawable/ic_color">
-            <intent
-                android:action="android.intent.action.MAIN"
-                android:targetClass="org.lineageos.settings.kcal.KCalSettingsActivity"
-                android:targetPackage="org.lineageos.settings.kcal" />
-        </Preference>
+            android:icon="@drawable/ic_color" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -84,12 +79,7 @@
         <Preference
             android:key="clear_speaker_settings" 
             android:title="@string/clear_speaker_title"
-            android:icon="@drawable/ic_speaker_cleaner_icon" >
-            <intent 
-                android:action="android.intent.action.MAIN" 
-                android:targetClass="org.lineageos.settings.device.speaker.ClearSpeakerActivity"
-                android:targetPackage="org.lineageos.settings.device.speaker" />
-        </Preference>
+            android:icon="@drawable/ic_speaker_cleaner_icon" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -98,7 +88,7 @@
 
         <org.lineageos.settings.device.preferences.SecureSettingSwitchPreference
             android:key="fastcharge"
-            android:defaultValue="true"
+            android:defaultValue="false"
             android:title="@string/fastcharge_title"
             android:icon="@drawable/ic_usb_fastcharge"
             android:summary="@string/fastcharge_summary" />

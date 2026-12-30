@@ -38,66 +38,25 @@ public class FileUtils {
     }
 
     public static void setValue(String path, Boolean value) {
-        if (fileWritable(path)) {
-            if (path == null) {
-                return;
-            }
-            try {
-                FileOutputStream fos = new FileOutputStream(new File(path));
-                fos.write((value ? "1" : "0").getBytes());
-                fos.flush();
-                fos.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
+        setValue(path, value ? "1" : "0");
     }
 
     public static void setValue(String path, int value) {
-        if (fileWritable(path)) {
-            if (path == null) {
-                return;
-            }
-            try {
-                FileOutputStream fos = new FileOutputStream(new File(path));
-                fos.write(Integer.toString(value).getBytes());
-                fos.flush();
-                fos.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
+        setValue(path, Integer.toString(value));
     }
 
     static void setValue(String path, double value) {
-        if (fileWritable(path)) {
-            if (path == null) {
-                return;
-            }
-            try {
-                FileOutputStream fos = new FileOutputStream(new File(path));
-                fos.write(Long.toString(Math.round(value)).getBytes());
-                fos.flush();
-                fos.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
+        setValue(path, Long.toString(Math.round(value)));
     }
 
     public static void setValue(String path, String value) {
-        if (fileWritable(path)) {
-            if (path == null) {
-                return;
-            }
-            try {
-                FileOutputStream fos = new FileOutputStream(new File(path));
-                fos.write(value.getBytes());
-                fos.flush();
-                fos.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+        if (!fileWritable(path)) {
+            return;
+        }
+        try (FileOutputStream fos = new FileOutputStream(path)) {
+            fos.write(value.getBytes());
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
