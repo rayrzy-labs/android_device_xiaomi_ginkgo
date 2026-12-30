@@ -1379,6 +1379,8 @@ vendor/lib/libmmcamera_ginkgo_ov13855_ofilm_i.so
 vendor/lib/libmmcamera_ginkgo_ov13855_ofilm_i_eeprom.so
 vendor/lib/libmmcamera_ginkgo_ov13855_sunny_ii.so
 vendor/lib/libmmcamera_ginkgo_ov13855_sunny_ii_eeprom.so
+vendor/lib/libmmcamera_ginkgo_ov13B10.so
+vendor/lib/libmmcamera_ginkgo_ov13B10_eeprom.so
 vendor/lib/libmmcamera_ginkgo_ov8856_ofilm_ii.so
 vendor/lib/libmmcamera_ginkgo_ov8856_ofilm_ii_eeprom.so
 vendor/lib/libmmcamera_ginkgo_ov8856_sunny_i.so
@@ -1389,8 +1391,6 @@ vendor/lib/libmmcamera_ginkgo_s5kgm1_ofilm_ii.so
 vendor/lib/libmmcamera_ginkgo_s5kgm1_ofilm_ii_eeprom.so
 vendor/lib/libmmcamera_ginkgo_s5kgm1_sunny_i.so
 vendor/lib/libmmcamera_ginkgo_s5kgm1_sunny_i_eeprom.so
-vendor/lib/libmmcamera_ginkgo_ov13B10.so
-vendor/lib/libmmcamera_ginkgo_ov13B10_eeprom.so
 
 # CDSP
 vendor/bin/cdsprpcd
