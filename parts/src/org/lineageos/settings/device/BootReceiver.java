@@ -22,6 +22,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.provider.Settings;
 
+import org.lineageos.settings.device.kcal.KCalSettings;
 import org.lineageos.settings.device.kcal.Utils;
 
 public class BootReceiver extends BroadcastReceiver implements Utils {
@@ -35,29 +36,11 @@ public class BootReceiver extends BroadcastReceiver implements Utils {
         ContentResolver resolver = context.getContentResolver();
         if (Settings.Secure.getInt(resolver, PREF_ENABLED, 0) == 1
                 && Settings.Secure.getInt(resolver, PREF_SETONBOOT, 0) == 1) {
-            FileUtils.setValue(KCAL_ENABLE, Settings.Secure.getInt(context.getContentResolver(),
-                    PREF_ENABLED, 0));
-
-            String rgbValue = Settings.Secure.getInt(context.getContentResolver(),
-                    PREF_RED, RED_DEFAULT) + " " +
-                    Settings.Secure.getInt(context.getContentResolver(), PREF_GREEN,
-                            GREEN_DEFAULT) + " " +
-                    Settings.Secure.getInt(context.getContentResolver(), PREF_BLUE,
-                            BLUE_DEFAULT);
-
-            FileUtils.setValue(KCAL_RGB, rgbValue);
-            FileUtils.setValue(KCAL_MIN, Settings.Secure.getInt(context.getContentResolver(),
-                    PREF_MINIMUM, MINIMUM_DEFAULT));
-            FileUtils.setValue(KCAL_SAT, Settings.Secure.getInt(context.getContentResolver(),
-                    PREF_GRAYSCALE, 0) == 1 ? 128 :
-                    Settings.Secure.getInt(context.getContentResolver(),
-                            PREF_SATURATION, SATURATION_DEFAULT) + SATURATION_OFFSET);
-            FileUtils.setValue(KCAL_VAL, Settings.Secure.getInt(context.getContentResolver(),
-                    PREF_VALUE, VALUE_DEFAULT) + VALUE_OFFSET);
-            FileUtils.setValue(KCAL_CONT, Settings.Secure.getInt(context.getContentResolver(),
-                    PREF_CONTRAST, CONTRAST_DEFAULT) + CONTRAST_OFFSET);
-            FileUtils.setValue(KCAL_HUE, Settings.Secure.getInt(context.getContentResolver(),
-                    PREF_HUE, HUE_DEFAULT));
+            FileUtils.setValue(KCAL_ENABLE, 1);
+            KCalSettings.applySaved(resolver);
+        } else {
+            // Nothing is applied, so the switch must not show as on
+            Settings.Secure.putInt(resolver, PREF_ENABLED, 0);
         }
 
         FileUtils.setValue(DeviceSettings.VIBRATION_STRENGTH_PATH, Settings.Secure.getInt(

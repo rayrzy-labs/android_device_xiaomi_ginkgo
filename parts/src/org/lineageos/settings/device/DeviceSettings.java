@@ -26,6 +26,7 @@ import android.content.Context;
 import androidx.preference.PreferenceManager;
 
 import org.lineageos.settings.device.kcal.KCalSettingsActivity;
+import org.lineageos.settings.device.kcal.Utils;
 import org.lineageos.settings.device.preferences.CustomSeekBarPreference;
 import org.lineageos.settings.device.preferences.SecureSettingListPreference;
 import org.lineageos.settings.device.preferences.SecureSettingSwitchPreference;
@@ -38,6 +39,7 @@ import java.lang.Math.*;
 public class DeviceSettings extends PreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 
+    private static final String CATEGORY_AUDIO = "audio";
     private static final String PREF_ENABLE_DIRAC = "dirac_enabled";
     private static final String PREF_HEADSET = "dirac_headset_pref";
     private static final String PREF_PRESET = "dirac_preset_pref";
@@ -70,17 +72,17 @@ public class DeviceSettings extends PreferenceFragment implements
         setPreferencesFromResource(R.xml.preferences_xiaomi_parts, rootKey);
 
         DiracUtils dirac = DiracService.getDiracUtils();
+        if (dirac != null) {
+            SecureSettingSwitchPreference enableDirac =
+                    (SecureSettingSwitchPreference) findPreference(PREF_ENABLE_DIRAC);
+            enableDirac.setOnPreferenceChangeListener(this);
+            enableDirac.setChecked(dirac.isDiracEnabled());
 
-        SecureSettingSwitchPreference enableDirac = (SecureSettingSwitchPreference) findPreference(PREF_ENABLE_DIRAC);
-        enableDirac.setOnPreferenceChangeListener(this);
-        enableDirac.setChecked(dirac != null && dirac.isDiracEnabled());
-        enableDirac.setEnabled(dirac != null);
-
-        SecureSettingListPreference headsetType = (SecureSettingListPreference) findPreference(PREF_HEADSET);
-        headsetType.setOnPreferenceChangeListener(this);
-
-        SecureSettingListPreference preset = (SecureSettingListPreference) findPreference(PREF_PRESET);
-        preset.setOnPreferenceChangeListener(this);
+            findPreference(PREF_HEADSET).setOnPreferenceChangeListener(this);
+            findPreference(PREF_PRESET).setOnPreferenceChangeListener(this);
+        } else {
+            getPreferenceScreen().removePreference(findPreference(CATEGORY_AUDIO));
+        }
 
         PreferenceCategory displayCategory = (PreferenceCategory) findPreference(CATEGORY_DISPLAY);
         if (isAppNotInstalled(DEVICE_DOZE_PACKAGE_NAME)) {
@@ -88,12 +90,18 @@ public class DeviceSettings extends PreferenceFragment implements
         }
 
         Preference kcal = findPreference(PREF_DEVICE_KCAL);
-
-        kcal.setOnPreferenceClickListener(preference -> {
-            Intent intent = new Intent(getActivity().getApplicationContext(), KCalSettingsActivity.class);
-            startActivity(intent);
-            return true;
-        });
+        if (FileUtils.fileWritable(Utils.KCAL_ENABLE)) {
+            kcal.setOnPreferenceClickListener(preference -> {
+                Intent intent = new Intent(getActivity().getApplicationContext(), KCalSettingsActivity.class);
+                startActivity(intent);
+                return true;
+            });
+        } else {
+            displayCategory.removePreference(kcal);
+        }
+        if (displayCategory.getPreferenceCount() == 0) {
+            getPreferenceScreen().removePreference(displayCategory);
+        }
 
         mClearSpeakerPref = (Preference) findPreference(PREF_CLEAR_SPEAKER);
         mClearSpeakerPref.setOnPreferenceClickListener(preference -> {

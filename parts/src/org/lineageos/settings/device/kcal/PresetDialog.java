@@ -13,7 +13,6 @@ public class PresetDialog extends DialogFragment {
     private CharSequence[] mEntries;
     private CharSequence[] mEntryValues;
     private String mValue;
-    private KCalSettings mKCalSettingsFragment;
     private int mClickedDialogEntryIndex;
     private final DialogInterface.OnClickListener selectItemListener =
             new DialogInterface.OnClickListener() {
@@ -22,7 +21,7 @@ public class PresetDialog extends DialogFragment {
                 public void onClick(DialogInterface dialog, int which) {
                     if (mClickedDialogEntryIndex != which) {
                         mValue = mEntryValues[which].toString();
-                        mKCalSettingsFragment.applyValues(mValue);
+                        ((KCalSettings) getTargetFragment()).applyValues(mValue);
                         mClickedDialogEntryIndex = which;
                     }
                     dialog.dismiss();
@@ -61,7 +60,8 @@ public class PresetDialog extends DialogFragment {
     }
 
     public void show(FragmentManager manager, String tag, KCalSettings mKCalSettingsFragment) {
+        // The framework restores the target fragment when the dialog is recreated
+        setTargetFragment(mKCalSettingsFragment, 0);
         super.show(manager, tag);
-        this.mKCalSettingsFragment = mKCalSettingsFragment;
     }
 }

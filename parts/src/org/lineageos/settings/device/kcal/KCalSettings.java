@@ -16,6 +16,7 @@
 
 package org.lineageos.settings.device.kcal;
 
+import android.content.ContentResolver;
 import android.os.Bundle;
 import android.provider.Settings;
 import androidx.preference.PreferenceFragment;
@@ -99,6 +100,9 @@ public class KCalSettings extends PreferenceFragment implements
 
         switch (key) {
             case PREF_ENABLED:
+                if ((boolean) value) {
+                    applySaved(getContext().getContentResolver());
+                }
                 FileUtils.setValue(KCAL_ENABLE, (boolean) value);
                 mEnabled.setTitle((boolean) value ? R.string.kcal_enabled : R.string.kcal_disabled);
                 break;
@@ -148,6 +152,27 @@ public class KCalSettings extends PreferenceFragment implements
                 break;
         }
         return true;
+    }
+
+    /** Writes the stored color settings to the kernel, without toggling KCAL. */
+    public static void applySaved(ContentResolver resolver) {
+        String rgb = Settings.Secure.getInt(resolver, PREF_RED, RED_DEFAULT) + " "
+                + Settings.Secure.getInt(resolver, PREF_GREEN, GREEN_DEFAULT) + " "
+                + Settings.Secure.getInt(resolver, PREF_BLUE, BLUE_DEFAULT);
+
+        FileUtils.setValue(KCAL_RGB, rgb);
+        FileUtils.setValue(KCAL_MIN,
+                Settings.Secure.getInt(resolver, PREF_MINIMUM, MINIMUM_DEFAULT));
+        FileUtils.setValue(KCAL_SAT,
+                Settings.Secure.getInt(resolver, PREF_GRAYSCALE, 0) == 1 ? 128
+                        : Settings.Secure.getInt(resolver, PREF_SATURATION, SATURATION_DEFAULT)
+                                + SATURATION_OFFSET);
+        FileUtils.setValue(KCAL_VAL,
+                Settings.Secure.getInt(resolver, PREF_VALUE, VALUE_DEFAULT) + VALUE_OFFSET);
+        FileUtils.setValue(KCAL_CONT,
+                Settings.Secure.getInt(resolver, PREF_CONTRAST, CONTRAST_DEFAULT)
+                        + CONTRAST_OFFSET);
+        FileUtils.setValue(KCAL_HUE, Settings.Secure.getInt(resolver, PREF_HUE, HUE_DEFAULT));
     }
 
     void applyValues(String preset) {
