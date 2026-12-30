@@ -9,6 +9,12 @@ ginkgo_fetch_hal() {
         return 0
     fi
 
+    # Never delete a checkout that holds uncommitted work
+    if [ -e "$dir/.git" ] && [ -n "$(git -C "$dir" status --porcelain 2>/dev/null)" ]; then
+        echo "ginkgo: $dir has local changes, not replacing it" >&2
+        return 0
+    fi
+
     rm -rf "$tmp"
     if git clone --depth=1 -b 10-sm8150 "$url" "$tmp"; then
         rm -rf "$dir"

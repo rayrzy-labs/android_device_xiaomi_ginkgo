@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 #
 # Copyright (C) 2016 The CyanogenMod Project
 # Copyright (C) 2017-2020 The LineageOS Project
@@ -22,6 +22,9 @@ from hashlib import sha1
 
 device = 'ginkgo'
 vendor = 'xiaomi'
+
+# Resolve paths from the device tree, not from the caller's directory
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 with open('proprietary-files.txt', 'r') as f:
     lines = f.read().splitlines()
